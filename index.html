@@ -3,37 +3,34 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mr.YES 小丑劇團 | 帶給您無限歡樂</title>
-    <meta name="description" content="Mr.YES 小丑劇團提供最專業的雜耍、小丑表演、親子同樂會及教學課程，帶給大人小孩無限歡樂！">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Mr.YES 小丑劇團 | 親子馬戲 × 小丑喜劇 × 雜耍特技</title>
+    <meta name="description" content="Mr.YES 小丑劇團成立於 2013 年，結合特技馬戲、小丑戲劇、親子劇場與全齡教學課程，帶來《葉爸爸與葉霏霏》、《三隻青蛙》、《愚公移山》等精采好戲！">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Outfit:wght@400;700;900&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=2">
+    <link href="https://fonts.googleapis.com/css2?family=Dosis:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=14">
 </head>
 
 <body>
-    <!-- Navbar -->
-    <header class="navbar">
-        <div class="container nav-container">
-            <div class="logo-wrapper">
-                <a href="#" class="brand-logo" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
-                    <img src="images/001.png" alt="Mr.YES Logo" style="max-height: 160px;">
-                </a>
-                <img src="images/04.png" alt="Circus Decoration" class="logo-deco-04">
-            </div>
-            <nav class="nav-links">
-                <a href="#about" class="nav-link">關於我們</a>
-                <a href="yepapa-details.html" class="nav-link">葉爸爸與葉霏霏</a>
-                <a href="threefrogs-details.html" class="nav-link">三隻青蛙</a>
-                <a href="yugong-details.html" class="nav-link">愚公移山</a>
-                <a href="performance-details.html" class="nav-link">專案演出</a>
-                <a href="course-details.html" class="nav-link">教學課程</a>
-                <a href="#contact" class="nav-link">合作邀約</a>
+    <!-- Top Fixed Marquee Header -->
+    <header id="header">
+        <div class="container header-inner">
+            <a href="#ontour" class="brand-link" aria-label="Mr.YES 小丑劇團首頁">
+                <img src="images/001.png" alt="Mr.YES 小丑劇團 Logo" class="brand-logo-img">
+                <span class="brand-text">Mr.YES 小丑劇團</span>
+            </a>
+
+            <nav class="main-nav" aria-label="主導覽列">
+                <a href="#ontour">首頁</a>
+                <a href="#tvshows">劇團好戲</a>
+                <a href="#events">專案演出</a>
+                <a href="#learn">教學課程</a>
+                <a href="#about">關於我們</a>
+                <a href="#contact">合作邀約</a>
             </nav>
-            <button class="mobile-menu-btn" aria-label="Toggle Menu">
+
+            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="切換選單" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -41,341 +38,619 @@
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-overlay"></div>
+    <!-- Mobile Fullscreen Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-label="行動版導覽">
+        <a href="#ontour">HOME · 首頁</a>
+        <a href="#tvshows">SHOWS · 劇團好戲</a>
+        <a href="#events">EVENTS · 專案演出</a>
+        <a href="#learn">LEARN · 教學課程</a>
+        <a href="#about">ABOUT · 關於我們</a>
+        <a href="#contact">CONTACT · 合作邀約</a>
+    </div>
 
-        <!-- 幻燈片區塊（含跑馬燈） -->
-        <div class="hero-slider-center-wrapper">
-            <div id="hero-slider" class="hero-slider">
-                <div class="slide active"
-                    style="background-image: url('images/hero_slides/20230311-186_JXC8994LR.jpg');"></div>
-                <div class="slide" style="background-image: url('images/hero_slides/DSC08799.jpg');"></div>
-                <div class="slide" style="background-image: url('images/hero_slides/IMG-153.jpg');"></div>
-                <div class="slide" style="background-image: url('images/hero_slides/_D2A0090.jpg');"></div>
-                <div class="slide" style="background-image: url('images/hero_slides/文山18.jpg');"></div>
-                <div class="slide" style="background-image: url('images/hero_slides/蔡耀徵2.jpg');"></div>
-            </div>
+    <!-- Floating Right-Side Parallax Dot Nav (The Listies Signature) -->
+    <nav id="parallax-nav" aria-label="段落快速導覽">
+        <a href="#ontour" class="parallax-nav-item active" aria-label="首頁">
+            <span class="parallax-nav-label">HOME · 首頁</span>
+            <span class="parallax-nav-dot"></span>
+        </a>
+        <a href="#tvshows" class="parallax-nav-item" aria-label="劇團好戲">
+            <span class="parallax-nav-label">THE SHOWS · 劇團好戲</span>
+            <span class="parallax-nav-dot"></span>
+        </a>
+        <a href="#events" class="parallax-nav-item" aria-label="專案演出">
+            <span class="parallax-nav-label">EVENTS · 專案演出</span>
+            <span class="parallax-nav-dot"></span>
+        </a>
+        <a href="#learn" class="parallax-nav-item" aria-label="教學課程">
+            <span class="parallax-nav-label">LEARN · 教學課程</span>
+            <span class="parallax-nav-dot"></span>
+        </a>
+        <a href="#about" class="parallax-nav-item" aria-label="關於我們">
+            <span class="parallax-nav-label">ABOUT · 關於我們</span>
+            <span class="parallax-nav-dot"></span>
+        </a>
+        <a href="#contact" class="parallax-nav-item" aria-label="合作邀約">
+            <span class="parallax-nav-label">CONTACT · 合作邀約</span>
+            <span class="parallax-nav-dot"></span>
+        </a>
+    </nav>
 
-            <!-- 跑馬燈推播：置於幻燈片底部 -->
-            <div class="hero-marquee-container">
-                <div class="hero-marquee-content">
-                    <span>最新消</span>
-                    <span class="dot">•</span>
-                    <span>2026/07/06-09 台北兒童藝術節【葉爸爸與葉霏霏】</span>
-                    <span class="dot">•</span>
-                    <span>2026/08/01 文化就在巷子裡【三隻青蛙】</span>
-                    <span class="dot">•</span>
-                    <span>2026/07/04-05、11-12花蓮身體藝術節【葉爸爸與葉霏霏】</span>
-                </div>
+    <!-- ======================================================================
+         BAND 1: ON TOUR (Fullscreen Parallax Hero + Ticker + Tour Dates)
+         ====================================================================== -->
+    <section id="ontour" class="parallax-banner parallax-banner--hero">
+        <div class="hero-slides" aria-hidden="true">
+            <div class="hero-slide active" style="background-image: url('images/hero_slides/20230311-186_JXC8994LR.jpg');"></div>
+            <div class="hero-slide" style="background-image: url('images/hero_slides/DSC08799.jpg');"></div>
+            <div class="hero-slide" style="background-image: url('images/hero_slides/文山18.jpg');"></div>
+            <div class="hero-slide" style="background-image: url('images/hero_slides/IMG-153.jpg');"></div>
+            <div class="hero-slide" style="background-image: url('images/hero_slides/_D2A0090.jpg');"></div>
+            <div class="hero-slide" style="background-image: url('images/hero_slides/蔡耀徵2.jpg');"></div>
+        </div>
+        <div class="parallax-overlay"></div>
+
+        <div class="parallax-content">
+            <span class="banner-eyebrow">CIRCUS · CLOWN · FAMILY COMEDY</span>
+            <h1 class="banner-title" style="margin-bottom: 32px;"><span class="title-chunk">Mr.YES</span> <span class="title-chunk">小丑劇團</span></h1>
+            <div class="banner-actions">
+                <a href="#about" class="btn btn-cyan">關於我們</a>
+                <a href="#tvshows" class="btn btn-outline-light">探索劇團好戲</a>
             </div>
         </div>
 
-        <!-- 按鈕區：移至幻燈片下方 -->
-        <div class="hero-center-cta">
-            <a href="#about" class="btn btn-primary">了解更多</a>
-            <a href="#contact" class="btn btn-outline">聯繫我們</a>
+        <div class="hero-slide-dots" aria-label="輪播指示">
+            <button type="button" class="hero-slide-dot active" aria-label="劇照 1"></button>
+            <button type="button" class="hero-slide-dot" aria-label="劇照 2"></button>
+            <button type="button" class="hero-slide-dot" aria-label="劇照 3"></button>
+            <button type="button" class="hero-slide-dot" aria-label="劇照 4"></button>
+            <button type="button" class="hero-slide-dot" aria-label="劇照 5"></button>
+            <button type="button" class="hero-slide-dot" aria-label="劇照 6"></button>
         </div>
 
-
+        <a href="#live-dates" class="scroll-down-cue">
+            <span>SCROLL DOWN</span>
+            <svg class="scroll-down-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </a>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="about section-padding">
+    <!-- Content Band 1: Live Shows + Social Link Stickers -->
+    <section id="live-dates" class="content-band content-band--compact">
         <div class="container">
-            <!-- 關於我們 -->
-            <div class="about-grid" style="margin-bottom: 80px;">
-                <div class="about-text reveal-left">
-                    <h2 class="section-title">關於 <span>Mr.YES小丑劇團</span></h2>
-                    <p style="font-size: 1.15rem; margin-bottom: 20px;">2013
-                        Mr.YES小丑先生以特技馬戲與台灣在地的人情事物結合，專注於『小丑』詮釋上。利用小丑戲劇與特技馬戲發展出演員的個人特質走入劇場成立『Mr.YES小丑劇團』。</p>
-                    <p style="font-size: 1.15rem;">
-                        2019年劇團作品關注育兒以及感統發展等知識，嘗試利用創作跟育兒相關議題和觀眾對話，讓『親子』與『馬戲』兩個詞彙緊密的相連在一起。從夫妻育兒作品『森林幻想曲』到幼兒認知『三隻青蛙』我們的作品如同一顆純真的心隨著不斷提問持續成長。
-                    </p>
-                </div>
-                <div class="about-image-wrapper reveal-right" style="transition-delay: 0.2s;">
-                    <!-- 替換：更新為「關於我們」資料夾內的 01.jpg 照片 -->
-                    <div class="about-image" style="background-image: url('圖片/關於我們/01.jpg');"></div>
-                    <div class="about-shape"></div>
-                </div>
+            <div class="band-header reveal" style="margin-bottom: 36px;">
+                <span class="band-kicker">ON TOUR · 2026 SCHEDULE</span>
+                <h2 class="band-title"><span class="title-chunk">LIVE SHOWS!</span> <span class="title-chunk">最新演出消息</span></h2>
+                <p class="band-lead">笑聲與雜耍球正準備降落全台各地藝術節！快把演出日期存進日曆，帶著全家大小一起進劇場大笑。</p>
             </div>
 
-            <!-- 歷年演出 -->
-            <div class="about-grid" style="align-items: center;">
-                <div class="about-image-wrapper reveal-left" style="height: 100%; min-height: 500px;">
-                    <!-- 歷年演出左側圖片：使用「關於我們」資料夾內 02.jpg -->
-                    <div class="about-image"
-                        style="background-image: url('圖片/關於我們/02.jpg'); background-size: cover; background-repeat: no-repeat; border: 4px solid var(--white); box-shadow: var(--shadow-solid);">
-                    </div>
-                </div>
-                <div class="about-text reveal-right" style="transition-delay: 0.2s;">
-                    <h3
-                        style="color: var(--secondary); margin-bottom: 30px; font-size: 2.2rem; font-family: var(--font-heading);">
-                        歷年演出</h3>
-                    <div class="performance-timeline">
-                        <div class="timeline-item">
-                            <span class="timeline-year">2026</span>
-                            <div class="timeline-content">
-                                <span>高雄冬日遊樂園『葉爸爸與葉霏霏』</span>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <span class="timeline-year">2025</span>
-                            <div class="timeline-content">
-                                <span>花蓮身體藝術節『葉爸爸與葉霏霏』</span>
-                                <span>新竹親子小戲節『葉爸爸與葉霏霏』</span>
-                                <span>臺北文山劇場 &lt;三隻青蛙&gt; 節目製作</span>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <span class="timeline-year">2024</span>
-                            <div class="timeline-content">
-                                <span>臺北表演藝術中親子導覽計畫 &lt;漂浮探險隊&gt;</span>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <span class="timeline-year">2023</span>
-                            <div class="timeline-content">
-                                <span>臺北文山劇場 &lt;三隻青蛙&gt; 節目製作</span>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <span class="timeline-year">2022</span>
-                            <div class="timeline-content">
-                                <span>入選 臺北兒童藝術節【一顆奇特的蛋】</span>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <span class="timeline-year">2021</span>
-                            <div class="timeline-content">
-                                <span>入選 國立宜蘭傳統藝術中心駐園團隊</span>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <span class="timeline-year">2020</span>
-                            <div class="timeline-content">
-                                <span>入選 臺北兒童藝術節 【小題大作】</span>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <span class="timeline-year">2019</span>
-                            <div class="timeline-content">
-                                <span>入選 台北兒童藝術節 【消失的魔法帽】</span>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <span class="timeline-year">2018</span>
-                            <div class="timeline-content">
-                                <span>獲台北兒童藝術節 劇本創作補助</span>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
-
-        </div>
-    </section>
-
-    <!-- 葉爸爸與葉霏霏 (Ye Papa) -->
-    <section id="yepapa" class="programs section-padding bg-light">
-        <div class="container">
-            <h2 class="section-title text-center reveal">葉爸爸與 <span>葉霏霏</span></h2>
-            <div class="about-grid" style="margin-top: 50px;">
-                <div class="about-image-wrapper reveal-left">
-                    <!-- 圖片：使用「葉爸」資料夾內的 002.png -->
-                    <div class="about-image" style="background-image: url('圖片/葉爸/002.png');"></div>
-                    <div class="about-shape"></div>
-                </div>
-                <div class="about-text reveal-right">
-                    <h3 style="font-size: 2rem; margin-bottom: 20px; color: var(--primary);">充滿驚喜與溫情的親子喜劇</h3>
-                    <p>這是一齣關於親情、陪伴與成長的劇目。透過葉爸爸與女兒葉霏霏之間趣味橫生的日常互動，結合高超的雜耍特技與默劇元素，帶領觀眾進入一個笑中帶淚的奇幻世界。</p>
-                    <p>適合全家大小一同觀賞，讓愛與歡笑在劇場中蔓延，成為最美好的家庭回憶。</p>
-                    <div class="cta-wrapper mt-4">
-                        <a href="https://youtu.be/DWxjYzUXxSg?si=eGP-qQNQg9RpMxKn" target="_blank"
-                            class="btn btn-primary">演出精華</a>
-                        <a href="yepapa-details.html" class="btn btn-outline">節目介紹</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 三隻青蛙 (Three Frogs) -->
-    <section id="threefrogs" class="event-special section-padding">
-        <div class="container">
-            <div class="event-banner zoom-in" style="flex-direction: column; gap: 40px;">
-
-                <!-- 頂部：標題圖片置中 -->
-                <div style="text-align: center;">
-                    <div class="badge">🐸 人氣熱演</div>
-                    <img src="圖片/青蛙/01.png" alt="三隻青蛙標題"
-                        style="width: 600px; max-width: 90%; height: auto; display: block; margin: 20px auto;">
-                </div>
-
-                <!-- 下方：幻燈片 + 文案並排 -->
-                <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center;">
-
-                    <!-- 左側：幻燈片 -->
-                    <div class="reveal-left" style="flex: 1; min-width: 280px;">
-                        <div class="simple-slider" style="position: relative; padding-bottom: 65%; height: 0; overflow: hidden;
-                                    border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.25);
-                                    border: 4px solid var(--white);">
-                            <div class="slide-container"
-                                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden;">
-                                <div class="slide active"
-                                    style="background-image: url('圖片/青蛙/幻燈/文山14.jpg'); background-size: cover; background-position: center;">
-                                </div>
-                                <div class="slide"
-                                    style="background-image: url('圖片/青蛙/幻燈/文山25.jpg'); background-size: cover; background-position: center;">
-                                </div>
-                                <div class="slide"
-                                    style="background-image: url('圖片/青蛙/幻燈/文山26.jpg'); background-size: cover; background-position: center;">
-                                </div>
-                                <div class="slide"
-                                    style="background-image: url('圖片/青蛙/幻燈/文山35.jpg'); background-size: cover; background-position: center;">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 右側：文案 + 按鈕 -->
-                    <div class="event-content reveal-right" style="flex: 1; min-width: 280px; transition-delay: 0.2s;">
-                        <p style="font-size: 1.1rem; line-height: 1.9; color: var(--text-main); margin-bottom: 30px;">
-                            作品發想自繪本『一顆奇特的蛋』，故事中想表達小朋友對於事物還不太熟悉時，遇到沒見過的事物可愛的小腦袋裡會用他們自己所了解的方式來做解釋。可愛又天真的寓意，如同小丑演出中的自己身處在困境中，但小丑表演者還是會以用自己的生活哲學找到快樂的泉源。
-                        </p>
-                        <div class="cta-wrapper">
-                            <a href="https://youtu.be/X12ojb3VNxc?si=KZHHx0N4_kPAdj0s" target="_blank"
-                                class="btn btn-primary">演出精華</a>
-                            <a href="threefrogs-details.html" class="btn btn-outline">節目介紹</a>
-                        </div>
-                    </div>
-
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- 愚公移山 (Yugong) -->
-    <section id="yugong" class="programs section-padding bg-light">
-        <div class="container">
-            <h2 class="section-title text-center reveal">愚公 <span>移山</span></h2>
-
-            <!-- 三欄：照片 - 文案 - 照片 -->
-            <div class="yugong-tricolumn reveal"
-                style="display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 30px; align-items: center; margin: 50px 0;">
-
-                <!-- 左邊照片 -->
-                <div class="reveal-left"
-                    style="border-radius: var(--radius-md); overflow: hidden; aspect-ratio: 3/4; box-shadow: var(--shadow-solid); border: 4px solid var(--white);">
-                    <!-- 圖片更換為本地愚公移山圖片 -->
-                    <img src="圖片/愚公/008.jpg" alt="微笑姊姊"
-                        style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;"
-                        onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
-                </div>
-
-                <!-- 中間文案 -->
-                <div class="text-center reveal" style="padding: 20px 10px;">
-                    <h3 style="font-size: 1.9rem; margin-bottom: 20px; color: var(--primary);">雙人爆笑故事劇</h3>
-                    <p style="font-weight: bold; color: var(--secondary); font-size: 1.15rem; margin-bottom: 15px;">
-                        史上最鬧「撞場」事件！當安靜故事遇上失控馬戲？</p>
-                    <p style="font-size: 1rem; color: var(--text-main); line-height: 1.9; margin-bottom: 15px;">
-                        糟糕！場地租借鬧雙胞？這個兒童節，中原文創園區發生了一件大事！</p>
-                    <div
-                        style="background: rgba(244,196,48,0.15); border-radius: var(--radius-sm); padding: 20px; margin-bottom: 15px; text-align: left;">
-                        <p style="margin-bottom: 12px; line-height: 1.8; font-size: 0.95rem;">👈 <b>【左邊舞台】</b> 氣質滿分的
-                            「微笑姊姊」 帶著會發光的魔法書登場，正準備輕聲細語地為大家講述《愚公移山》的故事...</p>
-                        <p style="margin-bottom: 0; line-height: 1.8; font-size: 0.95rem;">👉 <b>【右邊舞台】</b> 「Mr.YES
-                            小丑劇團」 卻突然闖入！葉爸爸背著霏霏，以為今天是他們的《親子馬戲》主場，哨子聲、雜耍拋接吵翻天！</p>
-                    </div>
-                    <div class="cta-wrapper" style="justify-content: center;">
-                        <a href="yugong-details.html" class="btn btn-primary">節目介紹</a>
-                    </div>
-                </div>
-
-                <!-- 右邊照片 -->
-                <div class="reveal-right"
-                    style="border-radius: var(--radius-md); overflow: hidden; aspect-ratio: 3/4; box-shadow: var(--shadow-solid); border: 4px solid var(--white);">
-                    <!-- 圖片更換為本地愚公移山圖片 -->
-                    <img src="圖片/愚公/009.jpg" alt="Mr.YES 小丑劇團"
-                        style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;"
-                        onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact section-padding bg-light">
-        <div class="container">
-            <div class="reveal" style="text-align: center; max-width: 680px; margin: 0 auto;">
-                <h2 class="section-title">合作 <span>邀約</span></h2>
-                <p style="font-size: 1.15rem; color: var(--text-main); margin-bottom: 50px; line-height: 1.9;">
-                    無論是演出邀請、課程合作，或是任何瘋狂的點子，<br>我們都非常樂意聆聽！歡迎透過 LINE 直接與我們聯繫 💬</p>
-
-                <!-- LINE 聯繫按鈕（大型，視覺突出） -->
-                <a href="https://line.me/R/ti/p/@oyk9679s" target="_blank" rel="noopener" class="btn btn-primary" style="
-                    display: inline-flex;
-                    align-items: center;
-                    gap: 14px;
-                    font-size: 1.3rem;
-                    padding: 20px 50px;
-                    background: #06C755;
-                    border-color: #06C755;
-                    border-radius: 50px;
-                    box-shadow: 0 8px 30px rgba(6,199,85,0.35);
-                    transition: transform 0.2s, box-shadow 0.2s;
-                " onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 14px 40px rgba(6,199,85,0.45)'"
-                    onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 30px rgba(6,199,85,0.35)'">
-                    <svg width="32" height="32" viewBox="0 0 48 48" fill="white" xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M24 4C12.95 4 4 11.82 4 21.5c0 6.15 3.89 11.56 9.79 14.77-.41 1.54-1.5 5.59-1.71 6.47-.27 1.09.4 1.08 1.07.63.55-.36 6.91-4.67 9.7-6.55.68.07 1.39.1 2.15.1 11.05 0 20-7.82 20-17.5S35.05 4 24 4z" />
-                    </svg>
-                    加入 LINE 官方帳號
+            <!-- Social Link Stickers (1. FB / 2. IG) -->
+            <div class="social-stickers reveal" aria-label="追蹤最新演出消息社群連結">
+                <a href="https://www.facebook.com/Mryes2014/" target="_blank" rel="noopener" class="social-sticker social-sticker--fb" aria-label="前往 Mr.YES 小丑劇團 Facebook 粉絲專頁">
+                    <span class="social-sticker-badge" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+                        </svg>
+                    </span>
+                    <span class="social-sticker-body">
+                        <span class="social-sticker-eyebrow">FACEBOOK</span>
+                        <span class="social-sticker-title">FB 粉絲專頁</span>
+                        <span class="social-sticker-handle">@Mryes2014</span>
+                    </span>
+                    <span class="social-sticker-arrow" aria-hidden="true">↗</span>
                 </a>
 
-                <!-- 其他聯繫方式 -->
-                <div style="display: flex; justify-content: center; gap: 40px; margin-top: 50px; flex-wrap: wrap;">
-                    <a href="mailto:h123yes0112@gmail.com?subject=邀請一場奇幻旅程"
-                        style="display: flex; align-items: center; gap: 10px; color: var(--text-main); text-decoration: none; font-size: 1rem; transition: color 0.2s;"
-                        onmouseover="this.style.color='var(--primary)'"
-                        onmouseout="this.style.color='var(--text-main)'">
-                        <span style="font-size: 1.4rem;">✉️</span> h123yes0112@gmail.com
-                    </a>
-                    <a href="tel:0917619613"
-                        style="display: flex; align-items: center; gap: 10px; color: var(--text-main); text-decoration: none; font-size: 1rem; transition: color 0.2s;"
-                        onmouseover="this.style.color='var(--primary)'"
-                        onmouseout="this.style.color='var(--text-main)'">
-                        <span style="font-size: 1.4rem;">📞</span> 0917-619-613 (葉團長)
-                    </a>
+                <a href="https://www.instagram.com/mr.yes2019?igsh=MWN4YXFvejFsMzZpeQ%3D%3D&utm_source=qr" target="_blank" rel="noopener" class="social-sticker social-sticker--ig" aria-label="前往 Mr.YES 小丑劇團 Instagram 官方帳號">
+                    <span class="social-sticker-badge" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </span>
+                    <span class="social-sticker-body">
+                        <span class="social-sticker-eyebrow">INSTAGRAM</span>
+                        <span class="social-sticker-title">IG 官方帳號</span>
+                        <span class="social-sticker-handle">@mr.yes2019</span>
+                    </span>
+                    <span class="social-sticker-arrow" aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         BAND 2: #tvshows (Parallax Banner + WATCH Flagship Shows Showcase)
+         Direct Structural Homage to https://www.thelisties.com/#tvshows
+         ====================================================================== -->
+    <section id="tvshows" class="parallax-banner parallax-banner--colorblock">
+        <div class="parallax-content">
+            <span class="banner-eyebrow">ORIGINAL REPERTOIRE</span>
+            <h2 class="banner-title" style="margin-bottom: 0;"><span class="title-chunk">THE SHOWS</span><span class="title-sep" aria-hidden="true">·</span><span class="title-chunk">劇團好戲</span></h2>
+        </div>
+    </section>
+
+    <section class="content-band">
+        <div class="container">
+            <div class="band-header reveal">
+                <span class="band-kicker">WATCH &amp; EXPLORE</span>
+                <h2 class="band-title"><span class="title-chunk">WATCH</span><span class="title-sep" aria-hidden="true">·</span><span class="title-chunk">精選原創劇目</span></h2>
+                <p class="band-lead">點擊「觀看演出精華」立即於頁內欣賞精采預告，或進入完整節目頁瀏覽故事介紹、演出規格與劇照。</p>
+            </div>
+
+            <div class="show-showcase-list">
+                <!-- SHOW 1: 葉爸爸與葉霏霏 -->
+                <article class="show-row reveal">
+                    <div class="show-media">
+                        <div class="show-media-frame show-media-frame--illustration" data-lightbox="圖片/葉爸/002.png" data-caption="《葉爸爸與葉霏霏》主視覺插畫">
+                            <img src="圖片/葉爸/002.png" alt="葉爸爸與葉霏霏 主視覺">
+                        </div>
+                        <div class="show-thumb-strip">
+                            <div class="show-thumb" data-lightbox="圖片/葉爸/演出精選照片/01.jpg" data-caption="《葉爸爸與葉霏霏》演出劇照 1">
+                                <img src="圖片/葉爸/演出精選照片/01.jpg" alt="葉爸爸與葉霏霏 劇照 1" loading="lazy">
+                            </div>
+                            <div class="show-thumb" data-lightbox="圖片/葉爸/演出精選照片/02.jpg" data-caption="《葉爸爸與葉霏霏》演出劇照 2">
+                                <img src="圖片/葉爸/演出精選照片/02.jpg" alt="葉爸爸與葉霏霏 劇照 2" loading="lazy">
+                            </div>
+                            <div class="show-thumb" data-lightbox="圖片/葉爸/演出精選照片/03.jpg" data-caption="《葉爸爸與葉霏霏》演出劇照 3">
+                                <img src="圖片/葉爸/演出精選照片/03.jpg" alt="葉爸爸與葉霏霏 劇照 3" loading="lazy">
+                            </div>
+                            <div class="show-thumb" data-lightbox="圖片/葉爸/演出精選照片/07.JPG" data-caption="《葉爸爸與葉霏霏》演出劇照 4">
+                                <img src="圖片/葉爸/演出精選照片/07.JPG" alt="葉爸爸與葉霏霏 劇照 4" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="show-copy">
+                        <span class="show-eyebrow">SHOW 01 · PAPA YEH × FEIFEI</span>
+                        <h3>葉爸爸與葉霏霏</h3>
+                        <div class="show-meta-pills">
+                            <span class="meta-pill">3 歲以上全家同樂</span>
+                            <span class="meta-pill">50–60 分鐘</span>
+                            <span class="meta-pill">無語言隔閡肢體喜劇</span>
+                        </div>
+                        <p>充滿驚喜與溫情的親子馬戲喜劇！這是一齣關於親情、陪伴與成長的劇目。透過葉爸爸與女兒葉霏霏之間趣味橫生的育兒日常，結合高超的雜耍特技、頂技平衡與默劇元素，帶領觀眾進入一個笑中帶淚的奇幻世界。</p>
+                        <p>適合全家大小一同觀賞，讓愛與歡笑在劇場中蔓延，成為最難忘的家庭回憶。</p>
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-solid"
+                                data-video-src="https://www.youtube.com/embed/DWxjYzUXxSg?autoplay=1"
+                                data-video-title="《葉爸爸與葉霏霏》演出精華預告">
+                                ▶ 觀看演出精華
+                            </button>
+                            <a href="yepapa-details.html" class="btn btn-outline">完整節目介紹 →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <hr class="show-divider">
+
+                <!-- SHOW 2: 三隻青蛙 (Reversed 2-Col Rhythm) -->
+                <article class="show-row show-row--reverse reveal">
+                    <div class="show-media">
+                        <div class="show-media-frame">
+                            <div class="mini-slider">
+                                <div class="mini-slide active" style="background-image: url('圖片/青蛙/幻燈/文山14.jpg');"></div>
+                                <div class="mini-slide" style="background-image: url('圖片/青蛙/幻燈/文山25.jpg');"></div>
+                                <div class="mini-slide" style="background-image: url('圖片/青蛙/幻燈/文山26.jpg');"></div>
+                                <div class="mini-slide" style="background-image: url('圖片/青蛙/幻燈/文山35.jpg');"></div>
+                            </div>
+                        </div>
+                        <div class="show-thumb-strip">
+                            <div class="show-thumb" data-lightbox="圖片/青蛙/幻燈/文山14.jpg" data-caption="《三隻青蛙》臺北文山劇場演出劇照 1">
+                                <img src="圖片/青蛙/幻燈/文山14.jpg" alt="三隻青蛙 劇照 1" loading="lazy">
+                            </div>
+                            <div class="show-thumb" data-lightbox="圖片/青蛙/幻燈/文山25.jpg" data-caption="《三隻青蛙》臺北文山劇場演出劇照 2">
+                                <img src="圖片/青蛙/幻燈/文山25.jpg" alt="三隻青蛙 劇照 2" loading="lazy">
+                            </div>
+                            <div class="show-thumb" data-lightbox="圖片/青蛙/幻燈/文山26.jpg" data-caption="《三隻青蛙》臺北文山劇場演出劇照 3">
+                                <img src="圖片/青蛙/幻燈/文山26.jpg" alt="三隻青蛙 劇照 3" loading="lazy">
+                            </div>
+                            <div class="show-thumb" data-lightbox="圖片/青蛙/幻燈/文山35.jpg" data-caption="《三隻青蛙》臺北文山劇場演出劇照 4">
+                                <img src="圖片/青蛙/幻燈/文山35.jpg" alt="三隻青蛙 劇照 4" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="show-copy">
+                        <span class="show-eyebrow">SHOW 02 · THREE FROGS</span>
+                        <img src="圖片/青蛙/01.png" alt="三隻青蛙標題插畫" class="show-title-art">
+                        <div class="show-meta-pills">
+                            <span class="meta-pill">2 歲以上幼兒首選</span>
+                            <span class="meta-pill">40–50 分鐘</span>
+                            <span class="meta-pill">繪本《一顆奇特的蛋》發想</span>
+                        </div>
+                        <p>作品發想自繪本《一顆奇特的蛋》，描繪小朋友遇見陌生事物時，小腦袋裡會用自己所理解的方式做解釋——可愛又天真的寓意，如同小丑身處困境時，總能以獨特的生活哲學找到快樂的泉源。</p>
+                        <p>2023 與 2025 年於臺北文山劇場製作演出，融入繽紛視覺道具與感統設計，深受幼兒園與親子觀眾喜愛。</p>
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-solid"
+                                data-video-src="https://www.youtube.com/embed/X12ojb3VNxc?autoplay=1"
+                                data-video-title="《三隻青蛙》演出精華預告">
+                                ▶ 觀看演出精華
+                            </button>
+                            <a href="threefrogs-details.html" class="btn btn-outline">完整節目介紹 →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <hr class="show-divider">
+
+                <!-- SHOW 3: 愚公移山 -->
+                <article class="show-row reveal">
+                    <div class="show-media">
+                        <div class="dual-stage-grid">
+                            <div class="dual-stage-card" data-lightbox="圖片/愚公/008.jpg" data-caption="【左邊舞台】氣質滿分的微笑姊姊">
+                                <img src="圖片/愚公/008.jpg" alt="微笑姊姊" loading="lazy">
+                                <div class="dual-stage-caption">左邊舞台 · 微笑姊姊</div>
+                            </div>
+                            <div class="dual-stage-card" data-lightbox="圖片/愚公/009.jpg" data-caption="【右邊舞台】失控闖入的 Mr.YES 小丑劇團">
+                                <img src="圖片/愚公/009.jpg" alt="Mr.YES 小丑劇團" loading="lazy">
+                                <div class="dual-stage-caption">右邊舞台 · Mr.YES</div>
+                            </div>
+                        </div>
+                        <div class="show-thumb-strip">
+                            <div class="show-thumb" data-lightbox="圖片/愚公/DSC08900_V1.jpg" data-caption="《愚公移山》演出劇照 1">
+                                <img src="圖片/愚公/DSC08900_V1.jpg" alt="愚公移山 劇照 1" loading="lazy">
+                            </div>
+                            <div class="show-thumb" data-lightbox="圖片/愚公/DSC09037_V1.jpg" data-caption="《愚公移山》演出劇照 2">
+                                <img src="圖片/愚公/DSC09037_V1.jpg" alt="愚公移山 劇照 2" loading="lazy">
+                            </div>
+                            <div class="show-thumb" data-lightbox="圖片/愚公/DSC09149_V1.jpg" data-caption="《愚公移山》演出劇照 3">
+                                <img src="圖片/愚公/DSC09149_V1.jpg" alt="愚公移山 劇照 3" loading="lazy">
+                            </div>
+                            <div class="show-thumb" data-lightbox="圖片/愚公/DSC09233_V1.jpg" data-caption="《愚公移山》演出劇照 4">
+                                <img src="圖片/愚公/DSC09233_V1.jpg" alt="愚公移山 劇照 4" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="show-copy">
+                        <span class="show-eyebrow">SHOW 03 · COMEDY STORY THEATRE</span>
+                        <h3>愚公移山 — 雙人爆笑故事劇</h3>
+                        <div class="show-meta-pills">
+                            <span class="meta-pill">故事劇場 × 馬戲雜耍</span>
+                            <span class="meta-pill">45–60 分鐘</span>
+                            <span class="meta-pill">強烈雙人互動</span>
+                        </div>
+                        <p><strong>史上最鬧「撞場」事件！當安靜故事遇上失控馬戲？</strong>糟糕！場地租借鬧雙胞？當氣質滿分的故事姊姊遇上吵翻天的小丑馬戲，一場笑到流淚的雙人舞台爭霸戰就此展開！</p>
+                        <div class="stage-clash-box">
+                            <p><strong>【左邊舞台】</strong>「微笑姊姊」帶著發光的魔法書登場，正準備輕聲細語地講述《愚公移山》的故事⋯</p>
+                            <p><strong>【右邊舞台】</strong>「Mr.YES 小丑劇團」葉爸爸背著霏霏突然闖入，哨子聲與雜耍拋接瞬間吵翻全場！</p>
+                        </div>
+                        <div class="btn-group">
+                            <a href="yugong-details.html" class="btn btn-solid">完整節目介紹 →</a>
+                            <a href="#contact" class="btn btn-outline">邀請此劇演出</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         BAND 3: EVENTS & SPECIAL PERFORMANCES (專案演出)
+         ====================================================================== -->
+    <section id="events" class="parallax-banner parallax-banner--colorblock parallax-banner--red">
+        <div class="parallax-content">
+            <span class="banner-eyebrow">EVENTS &amp; BESPOKE SHOWS</span>
+            <h2 class="banner-title"><span class="title-chunk">EVENTS</span><span class="title-sep" aria-hidden="true">·</span><span class="title-chunk">專案演出</span></h2>
+            <p class="banner-subtitle">文化演藝廳、藝術節慶、企業家庭日與商圈嘉年華——為您的場域量身打造最具吸睛力的馬戲互動體驗。</p>
+        </div>
+    </section>
+
+    <section class="content-band">
+        <div class="container">
+            <div class="band-header reveal">
+                <span class="band-kicker">BESPOKE PRODUCTIONS</span>
+                <h2 class="band-title">三大經典專案項目</h2>
+                <p class="band-lead">涵蓋奇幻特技馬戲、科技互動劇場到經典小丑喜劇，提供從節目編排到現場執行的一條龍專業製作。</p>
+            </div>
+
+            <div class="editorial-grid-3">
+                <!-- Project 1: 奇幻馬戲劇場 - 水管＆特技馬戲 -->
+                <article class="editorial-card reveal">
+                    <div class="editorial-card-media" data-lightbox="圖片/專案演出/clown_1.jpg" data-caption="奇幻馬戲劇場 — 水管＆特技馬戲" style="cursor: pointer;">
+                        <img src="圖片/專案演出/clown_1.jpg" alt="奇幻馬戲劇場 — 水管＆特技馬戲" loading="lazy">
+                    </div>
+                    <span class="editorial-card-kicker">FANTASY CIRCUS THEATRE</span>
+                    <h3>奇幻馬戲劇場<span class="editorial-card-sub">水管＆特技馬戲</span></h3>
+                    <p>結合高空疊椅、水管滾筒平衡與多樣化馬戲特技，融合戲劇張力與奇幻舞台視覺，為文化演藝廳、藝術節慶與大型盛會帶來令人屏息的馬戲饗宴。</p>
+                    <a href="performance-details.html#project-circus" class="card-link-arrow">查看演出詳情與劇照 →</a>
+                </article>
+
+                <!-- Project 2: 科技互動劇場 - 漂浮探險隊 -->
+                <article class="editorial-card reveal">
+                    <div class="editorial-card-media">
+                        <img src="圖片/專案演出/floating_1.jpg" alt="科技互動劇場 — 漂浮探險隊" loading="lazy">
+                        <button type="button" class="card-play-badge"
+                            data-video-src="https://www.youtube.com/embed/o7u_F1-4Gyo?autoplay=1"
+                            data-video-title="科技互動劇場 — 漂浮探險隊（臺北表演藝術中心）">
+                            ▶ 精華影片
+                        </button>
+                    </div>
+                    <span class="editorial-card-kicker">TECH INTERACTIVE THEATRE</span>
+                    <h3>科技互動劇場<span class="editorial-card-sub">漂浮探險隊</span></h3>
+                    <p>與臺北表演藝術中心合作打造！結合未來感科技視覺與沉浸式互動劇場體驗，由漂浮探險隊帶領大小觀眾穿梭場域，展開零距離的奇幻探索與歡樂互動。</p>
+                    <a href="performance-details.html#project-floating" class="card-link-arrow">查看演出詳情與影片 →</a>
+                </article>
+
+                <!-- Project 3: 經典小丑秀 - 小丑特攻隊 -->
+                <article class="editorial-card reveal">
+                    <div class="editorial-card-media">
+                        <img src="圖片/專案演出/clown_2.jpg" alt="經典小丑秀 — 小丑特攻隊" loading="lazy">
+                        <button type="button" class="card-play-badge"
+                            data-video-src="https://www.youtube.com/embed/K-8PjI5G3QY?autoplay=1"
+                            data-video-title="經典小丑秀 — 小丑特攻隊（2024 新店誠品兒童節特別企劃）">
+                            ▶ 精華影片
+                        </button>
+                    </div>
+                    <span class="editorial-card-kicker">CLASSIC CLOWN SHOW</span>
+                    <h3>經典小丑秀<span class="editorial-card-sub">小丑特攻隊</span></h3>
+                    <p>融合精湛雜耍特技、滑稽默劇喜劇與高熱度全場互動，常年受邀於宜蘭礁溪、新店誠品與海灣藝文季演出，瞬間點燃全場笑聲與歡樂氣氛。</p>
+                    <a href="performance-details.html#project-clown" class="card-link-arrow">查看演出詳情與影片 →</a>
+                </article>
+            </div>
+
+            <div class="text-center" style="margin-top: 52px;">
+                <a href="performance-details.html" class="btn btn-solid">瀏覽全部專案演出與影片 →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         BAND 4: LEARN / WORKSHOPS (教學課程)
+         ====================================================================== -->
+    <section id="learn" class="parallax-banner parallax-banner--colorblock parallax-banner--yellow">
+        <div class="parallax-content">
+            <span class="banner-eyebrow">CIRCUS EDUCATION · ALL AGES</span>
+            <h2 class="banner-title"><span class="title-chunk">LEARN</span><span class="title-sep" aria-hidden="true">·</span><span class="title-chunk">教學課程</span></h2>
+            <p class="banner-subtitle">從兒童感統馬戲、企業團隊建立到臺北表演藝術中心樂齡工作坊——在歡笑中打開身體與大腦的潛能。</p>
+        </div>
+    </section>
+
+    <section class="content-band content-band--subtle">
+        <div class="container">
+            <div class="band-header reveal">
+                <span class="band-kicker">WORKSHOPS &amp; CAMPS</span>
+                <h2 class="band-title">經典馬戲教學項目</h2>
+                <div class="band-brand">CIRKIDS 馬戲童學</div>
+                <p class="band-lead">不分年齡，玩回初心</p>
+            </div>
+
+            <div class="editorial-grid-2">
+                <!-- Course 1: 兒童課程 -->
+                <article class="course-panel reveal">
+                    <div class="course-panel-img">
+                        <img src="圖片/教學課程/child_course.jpg" alt="兒童課程 兒童馬戲課程" loading="lazy">
+                    </div>
+                    <h3>兒童課程</h3>
+                    <div class="course-panel-sub">玩中學、動中成長 · 兒童感統馬戲基礎課</div>
+                    <p>特別融入孩子身心發展歷程所設計，透過基礎丟球雜耍、平衡特技與反應遊戲，自然刺激手眼協調與感統發展，在開懷大笑中培養專注力、挫折忍受力與團隊協作自信。</p>
+                    <div class="btn-group" style="margin-top: auto; padding-top: 12px;">
+                        <button type="button" class="btn btn-solid btn-sm"
+                            data-video-src="videos/child_course_1.mp4"
+                            data-video-title="兒童課程 — 基礎丟球教學實況">
+                            ▶ 丟球教學實況
+                        </button>
+                        <button type="button" class="btn btn-outline-dark btn-sm"
+                            data-video-src="videos/child_course_2.mp4"
+                            data-video-title="兒童課程 — 肢體雜耍練習實況">
+                            ▶ 肢體練習實況
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Course 2: 樂齡課程 -->
+                <article class="course-panel reveal">
+                    <div class="course-panel-img">
+                        <img src="圖片/教學課程/senior_course.jpg" alt="樂齡課程" loading="lazy">
+                    </div>
+                    <h3>樂齡課程</h3>
+                    <div class="course-panel-sub">合作單位：臺北表演藝術中心 · 師資：葉時廷（葉葉）老師</div>
+                    <p>將馬戲技巧轉化為安全、低強度的「全腦運動」，讓長輩在「原來我也做得到！」的掌聲中活化末梢神經、重拾活力與溫暖社交。</p>
+                    <ul class="pillar-mini-list">
+                        <li><strong>平衡練習：</strong>利用輕盈氣球溫和訓練核心肌群與重心感知</li>
+                        <li><strong>拋接丟球：</strong>鮮豔軟球刺激動態視覺與手部抓握，預防退化</li>
+                        <li><strong>身體默契：</strong>雙人律動打破隔閡，在歡笑中享受有伴的快樂</li>
+                    </ul>
+                    <div class="btn-group" style="margin-top: auto;">
+                        <a href="course-details.html" class="btn btn-outline btn-sm">完整課程與師資介紹 →</a>
+                    </div>
+                </article>
+            </div>
+
+            <div class="text-center" style="margin-top: 48px;">
+                <a href="course-details.html" class="btn btn-solid">查看全部教學課程與影片 →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         BAND 5: ABOUT (WHO WE ARE / 關於劇團)
+         ====================================================================== -->
+    <section id="about" class="parallax-banner parallax-banner--colorblock parallax-banner--green">
+        <div class="parallax-content">
+            <span class="banner-eyebrow">ESTABLISHED 2013 · TAIWAN</span>
+            <h2 class="banner-title"><span class="title-chunk">WHO WE ARE</span><span class="title-sep" aria-hidden="true">·</span><span class="title-chunk">關於我們</span></h2>
+            <p class="banner-subtitle">一顆純真的心，隨著不斷提問持續成長——讓「親子」與「馬戲」緊密相連。</p>
+        </div>
+    </section>
+
+    <section class="content-band">
+        <div class="container">
+            <div class="about-split">
+                <div class="about-copy reveal">
+                    <span class="band-kicker">OUR STORY</span>
+                    <h2 class="band-title" style="margin-bottom: 24px;">關於 Mr.YES 小丑劇團</h2>
+                    <p>2013 年，Mr.YES 小丑先生以特技馬戲與台灣在地的人情事物結合，專注於「小丑」詮釋上，利用小丑戲劇與特技馬戲發展出演員的個人特質，走入劇場成立『Mr.YES 小丑劇團』。</p>
+                    <p>2019 年起，劇團作品深入關注育兒與感統發展等知識，嘗試透過創作針對育兒議題與觀眾對話，讓「親子」與「馬戲」兩個詞彙緊密相連。從夫妻育兒作品《森林幻想曲》到幼兒認知《三隻青蛙》，再到《葉爸爸與葉霏霏》，我們的作品如同一顆純真的心，隨著不斷提問持續成長。</p>
+
+                    <div class="about-stats">
+                        <div>
+                            <div class="stat-num">2013</div>
+                            <div class="stat-label">創立於台灣，深耕小丑與馬戲劇場</div>
+                        </div>
+                        <div>
+                            <div class="stat-num">10+ 年</div>
+                            <div class="stat-label">兒童藝術節與演藝廳巡演實績</div>
+                        </div>
+                        <div>
+                            <div class="stat-num">2–99 歲</div>
+                            <div class="stat-label">跨越世代的親子共賞與樂齡教學</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-photo-frame reveal" data-lightbox="圖片/關於我們/02.jpg" data-caption="Mr.YES 小丑劇團演出實況">
+                    <img src="圖片/關於我們/02.jpg" alt="Mr.YES 小丑劇團團隊演出照" loading="lazy">
+                </div>
+            </div>
+
+            <!-- 歷年演出足跡 (2018–2026) -->
+            <div class="reveal" style="margin-top: 80px; padding-top: 64px; border-top: 1px solid var(--hairline-light);">
+                <div class="band-header" style="margin-bottom: 36px;">
+                    <span class="band-kicker">HISTORY · 2018–2026</span>
+                    <h3 class="band-title" style="font-size: clamp(1.7rem, 3.2vw, 2.3rem);">歷年演出足跡</h3>
+                </div>
+
+                <div class="tour-dates-block">
+                    <div class="archive-row">
+                        <div class="archive-year">2026</div>
+                        <div class="archive-list">
+                            <span>臺北兒童藝術節－《葉爸爸與葉霏霏》</span>
+                            <span>文化就在巷子裡－《三隻青蛙》</span>
+                            <span>雙人爆笑故事劇場【愚公移山】</span>
+                            <span>高雄冬日遊樂園《葉爸爸與葉霏霏》</span>
+                        </div>
+                    </div>
+                    <div class="archive-row">
+                        <div class="archive-year">2025</div>
+                        <div class="archive-list">
+                            <span>花蓮身體藝術節《葉爸爸與葉霏霏》</span>
+                            <span>新竹親子小戲節《葉爸爸與葉霏霏》</span>
+                            <span>臺北文山劇場《三隻青蛙》節目製作</span>
+                        </div>
+                    </div>
+                    <div class="archive-row">
+                        <div class="archive-year">2024</div>
+                        <div class="archive-list">
+                            <span>臺北表演藝術中心親子導覽計畫《漂浮探險隊》</span>
+                        </div>
+                    </div>
+                    <div class="archive-row">
+                        <div class="archive-year">2023</div>
+                        <div class="archive-list">
+                            <span>臺北文山劇場《三隻青蛙》節目製作</span>
+                        </div>
+                    </div>
+                    <div class="archive-row">
+                        <div class="archive-year">2022</div>
+                        <div class="archive-list">
+                            <span>入選 臺北兒童藝術節【一顆奇特的蛋】</span>
+                        </div>
+                    </div>
+                    <div class="archive-row">
+                        <div class="archive-year">2021</div>
+                        <div class="archive-list">
+                            <span>入選 國立宜蘭傳統藝術中心駐園團隊</span>
+                        </div>
+                    </div>
+                    <div class="archive-row">
+                        <div class="archive-year">2020</div>
+                        <div class="archive-list">
+                            <span>入選 臺北兒童藝術節【小題大作】</span>
+                        </div>
+                    </div>
+                    <div class="archive-row">
+                        <div class="archive-year">2019</div>
+                        <div class="archive-list">
+                            <span>入選 臺北兒童藝術節【消失的魔法帽】</span>
+                        </div>
+                    </div>
+                    <div class="archive-row">
+                        <div class="archive-year">2018</div>
+                        <div class="archive-list">
+                            <span>獲 臺北兒童藝術節 劇本創作補助</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <footer>
-        <div class="container footer-content" style="border-bottom: none; padding-bottom: 20px;">
-            <div class="social-links" style="margin-bottom: 0;">
-                <a href="https://www.facebook.com/Mryes2014/" target="_blank" aria-label="Facebook">FB</a>
-                <a href="https://www.instagram.com/mr.yes2019?igsh=MWN4YXFvejFsMzZpeQ%3D%3D&utm_source=qr" target="_blank" aria-label="Instagram">IG</a>
-                <a href="https://youtube.com/playlist?list=PLaAywsOGwXCqd4hu7_4pKjKCJ964OownR&si=lUXX95863bLIIGlu" target="_blank" aria-label="YouTube">YT</a>
+    <!-- ======================================================================
+         BAND 6: CONTACT & BOOKING (合作邀約)
+         ====================================================================== -->
+    <section id="contact" class="content-band content-band--subtle">
+        <div class="container">
+            <div class="band-header reveal">
+                <span class="band-kicker">BOOKINGS &amp; ENQUIRIES</span>
+                <h2 class="band-title"><span class="title-chunk">GET IN TOUCH</span><span class="title-sep" aria-hidden="true">·</span><span class="title-chunk">合作邀約</span></h2>
+                <p class="band-lead">無論是劇場演出、藝術節邀請、專案客製、課程合作，或是任何瘋狂有趣的點子，我們都非常期待與您一起實現！</p>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Direct Contact Card -->
+                <div class="contact-direct-card reveal">
+                    <h3>快速聯繫</h3>
+                    <p>最快獲得檔期與報價的方式！歡迎直接加入 Mr.YES 小丑劇團官方 LINE，或來電、來信洽談合作細節。</p>
+
+                    <a href="https://line.me/R/ti/p/@oyk9679s" target="_blank" rel="noopener" class="btn btn-line" style="width: 100%;">
+                        <svg width="24" height="24" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
+                            <path d="M24 4C12.95 4 4 11.82 4 21.5c0 6.15 3.89 11.56 9.79 14.77-.41 1.54-1.5 5.59-1.71 6.47-.27 1.09.4 1.08 1.07.63.55-.36 6.91-4.67 9.7-6.55.68.07 1.39.1 2.15.1 11.05 0 20-7.82 20-17.5S35.05 4 24 4z" />
+                        </svg>
+                        加入 LINE 官方帳號 (@oyk9679s)
+                    </a>
+
+                    <div class="contact-channels">
+                        <a href="tel:0917619613" class="contact-channel-link">
+                            <span><strong>0917-619-613</strong>（葉團長）</span>
+                        </a>
+                        <a href="mailto:h123yes0112@gmail.com?subject=邀請一場奇幻旅程" class="contact-channel-link">
+                            <span>h123yes0112@gmail.com</span>
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Mr.YES 小丑劇團 版權所有.</p>
+    </section>
+
+    <!-- ======================================================================
+         FOOTER (Obsidian #111111 Minimalist Footer)
+         ====================================================================== -->
+    <footer id="footer">
+        <div class="container">
+            <a href="#ontour" class="footer-top-link">↑ BACK TO TOP</a>
+
+            <nav class="footer-nav" aria-label="頁尾導覽">
+                <a href="#ontour">首頁</a>
+                <a href="yepapa-details.html">葉爸爸與葉霏霏</a>
+                <a href="threefrogs-details.html">三隻青蛙</a>
+                <a href="yugong-details.html">愚公移山</a>
+                <a href="performance-details.html">專案演出</a>
+                <a href="course-details.html">教學課程</a>
+                <a href="#contact">合作邀約</a>
+            </nav>
+
+            <div class="footer-social">
+                <a href="https://www.facebook.com/Mryes2014/" target="_blank" rel="noopener" class="social-icon-btn" aria-label="Facebook">
+                    <svg viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+                </a>
+                <a href="https://www.instagram.com/mr.yes2019?igsh=MWN4YXFvejFsMzZpeQ%3D%3D&utm_source=qr" target="_blank" rel="noopener" class="social-icon-btn" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+                <a href="https://youtube.com/playlist?list=PLaAywsOGwXCqd4hu7_4pKjKCJ964OownR&si=lUXX95863bLIIGlu" target="_blank" rel="noopener" class="social-icon-btn" aria-label="YouTube">
+                    <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </a>
+            </div>
+
+            <div class="footer-signature">
+                <img src="圖片/首頁/002.png" alt="Mr.YES 小丑劇團 品牌橫幅">
+            </div>
+
+            <p class="footer-copy">&copy; 2026 Mr.YES 小丑劇團 · ALL RIGHTS RESERVED.</p>
         </div>
     </footer>
 
-    <div class="footer-banner-full" style="width: 100%; line-height: 0; margin: 0; padding: 0; overflow: hidden;">
-        <img src="圖片/首頁/002.png" alt="Mr.YES 小丑劇團" style="width: 100%; height: auto; display: block; border: none;">
-    </div>
-
-    <script src="js/main.js?v=2"></script>
+    <script src="js/main.js?v=4"></script>
 </body>
 
 </html>

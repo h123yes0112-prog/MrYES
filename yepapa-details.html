@@ -3,371 +3,223 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>葉爸爸與葉霏霏 | Mr.YES 小丑劇團</title>
-    <meta name="description" content="《葉爸爸與葉霏霏》——一齣關於親情、陪伴與成長的親子喜劇，融合高超雜耍特技與默劇元素，帶來笑中帶淚的奇幻體驗。">
+    <meta name="description" content="《葉爸爸與葉霏霏》——一齣關於親情、陪伴與成長的親子馬戲喜劇，融合高超雜耍特技與默劇元素，帶來笑中帶淚的奇幻體驗。">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=2">
-    <style>
-        /* ── 詳情頁專用樣式 ── */
-        .detail-hero {
-            position: relative;
-            min-height: 55vh;
-            display: flex;
-            align-items: flex-end;
-            overflow: hidden;
-            background: var(--dark);
-        }
-        .detail-hero-bg {
-            position: absolute;
-            inset: 0;
-            background-image: url('圖片/葉爸/001.png');
-            background-size: cover;
-            background-position: center top;
-            filter: brightness(0.55);
-            transform: scale(1.05);
-            transition: transform 8s ease-out;
-        }
-        .detail-hero-bg.loaded { transform: scale(1); }
-        .detail-hero-content {
-            position: relative;
-            z-index: 2;
-            padding: 60px 20px 60px;
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        .detail-hero-content .badge { margin-bottom: 20px; }
-        .detail-hero-content h1 {
-            font-family: var(--font-heading);
-            font-size: clamp(2.5rem, 6vw, 4.5rem);
-            font-weight: 900;
-            color: var(--white);
-            line-height: 1.1;
-            margin-bottom: 20px;
-        }
-        .detail-hero-content h1 span { color: var(--secondary); }
-        .detail-hero-content p {
-            color: rgba(255,255,255,0.85);
-            font-size: 1.2rem;
-            max-width: 600px;
-            margin-bottom: 30px;
-            line-height: 1.8;
-        }
-
-        /* ── 節目資訊卡 ── */
-        .info-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 25px;
-            margin: 60px 0;
-        }
-        .info-card {
-            background: var(--white);
-            border: 3px solid var(--secondary);
-            border-radius: var(--radius-md);
-            padding: 35px 25px;
-            text-align: center;
-            box-shadow: var(--shadow-solid);
-            transition: var(--transition);
-        }
-        .info-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 6px 6px 0px rgba(74,63,53,0.15);
-        }
-        .info-card .ic-icon { font-size: 2.5rem; margin-bottom: 12px; }
-        .info-card .ic-label {
-            font-size: 0.85rem;
-            color: rgba(74,63,53,0.55);
-            font-weight: 700;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            margin-bottom: 8px;
-        }
-        .info-card .ic-value {
-            font-size: 1.15rem;
-            font-weight: 900;
-            font-family: var(--font-heading);
-            color: var(--text-main);
-        }
-
-        /* ── 故事區塊 ── */
-        .story-section {
-            background: var(--white);
-            border: 4px dashed var(--secondary);
-            border-radius: var(--radius-lg);
-            padding: 60px;
-            box-shadow: var(--shadow-solid);
-            margin-bottom: 60px;
-        }
-        .story-section h2 {
-            font-family: var(--font-heading);
-            font-size: 2rem;
-            color: var(--primary);
-            margin-bottom: 30px;
-        }
-        .story-section p {
-            font-size: 1.15rem;
-            line-height: 2;
-            color: var(--text-main);
-            margin-bottom: 20px;
-        }
-
-        /* ── 演出特色 ── */
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 30px;
-            margin-bottom: 60px;
-        }
-        .feature-item {
-            background: var(--white);
-            border-left: 5px solid var(--primary);
-            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-            padding: 30px 30px 30px 35px;
-            box-shadow: var(--shadow-card);
-            transition: var(--transition);
-        }
-        .feature-item:hover { transform: translateX(5px); }
-        .feature-item .fi-icon { font-size: 2rem; margin-bottom: 15px; }
-        .feature-item h3 {
-            font-family: var(--font-heading);
-            font-size: 1.25rem;
-            color: var(--primary);
-            margin-bottom: 10px;
-        }
-        .feature-item p {
-            font-size: 1rem;
-            color: rgba(74,63,53,0.8);
-            line-height: 1.7;
-        }
-
-        /* ── 劇照畫廊 ── */
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-            margin-bottom: 60px;
-        }
-        .gallery-item {
-            position: relative;
-            border-radius: var(--radius-md);
-            overflow: hidden;
-            aspect-ratio: 4/3;
-            box-shadow: var(--shadow-solid);
-            border: 4px solid var(--white);
-        }
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-        .gallery-item:hover img { transform: scale(1.08); }
-
-        /* ── 演出影片 ── */
-        .video-wrapper {
-            position: relative;
-            padding-bottom: 56.25%;
-            height: 0;
-            overflow: hidden;
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-solid);
-            border: 4px solid var(--white);
-            margin-bottom: 60px;
-        }
-        .video-wrapper iframe {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-        }
-
-        /* ── 返回按鈕區 ── */
-        .back-bar {
-            background: var(--darker);
-            padding: 50px 0;
-            text-align: center;
-        }
-
-        @media (max-width: 768px) {
-            .story-section { padding: 35px 25px; }
-            .detail-hero-content h1 { font-size: 2.2rem; }
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Dosis:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=14">
 </head>
 
 <body>
-    <!-- Navbar -->
-    <header class="navbar">
-        <div class="container nav-container">
-            <div class="logo-wrapper">
-                <a href="index.html" class="brand-logo">
-                    <img src="images/001.png" alt="Mr.YES Logo" style="max-height: 160px;">
-                </a>
-                <img src="images/04.png" alt="Circus Decoration" class="logo-deco-04">
-            </div>
-            <nav class="nav-links">
-                <a href="index.html#about" class="nav-link">關於我們</a>
-                <a href="index.html#yepapa" class="nav-link">葉爸爸與葉霏霏</a>
-                <a href="index.html#threefrogs" class="nav-link">三隻青蛙</a>
-                <a href="index.html#yugong" class="nav-link">愚公移山</a>
-                <a href="index.html#contact" class="nav-link">合作邀約</a>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand-link">
+                <img src="images/001.png" alt="Mr.YES Logo" class="brand-logo-img">
+                <span class="brand-text">Mr.YES 小丑劇團</span>
+            </a>
+            <nav class="main-nav">
+                <a href="index.html#ontour">首頁</a>
+                <a href="index.html#tvshows" class="active">劇團好戲</a>
+                <a href="performance-details.html">專案演出</a>
+                <a href="course-details.html">教學課程</a>
+                <a href="index.html#about">關於我們</a>
+                <a href="index.html#contact">合作邀約</a>
             </nav>
-            <button class="mobile-menu-btn" aria-label="Toggle Menu">
+            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="切換選單" aria-expanded="false">
                 <span></span><span></span><span></span>
             </button>
         </div>
     </header>
 
-    <!-- Hero Banner -->
-    <section class="detail-hero" style="padding-top: 80px;">
-        <div class="detail-hero-bg" id="heroBg"></div>
-        <div class="detail-hero-content">
-            <div class="badge">🎭 親子劇場</div>
-            <h1>葉爸爸與<span>葉霏霏</span></h1>
-            <p>一齣關於親情、陪伴與成長的馬戲喜劇——笑聲之中，溫情無聲蔓延。</p>
-            <div class="cta-wrapper">
-                <a href="https://drive.google.com/file/d/1Xi02nwdvjc3M_PAHa6FeoaSPrBz-IOeD/view?usp=sharing" target="_blank" class="btn btn-primary">▶ 觀看演出精華</a>
-                <a href="index.html#contact" class="btn btn-outline">邀請演出</a>
+    <div class="mobile-drawer" id="mobileDrawer">
+        <a href="index.html#ontour">HOME · 首頁</a>
+        <a href="index.html#tvshows">SHOWS · 劇團好戲</a>
+        <a href="performance-details.html">EVENTS · 專案演出</a>
+        <a href="course-details.html">LEARN · 教學課程</a>
+        <a href="index.html#about">ABOUT · 關於我們</a>
+        <a href="index.html#contact">CONTACT · 合作邀約</a>
+    </div>
+
+    <!-- Parallax Sub-Hero -->
+    <section class="parallax-banner parallax-banner--subhero">
+        <div class="parallax-bg" style="background-image: url('圖片/葉爸/演出精選照片/01.jpg'); background-position: center 30%;"></div>
+        <div class="parallax-overlay"></div>
+        <div class="parallax-content">
+            <span class="banner-eyebrow">FAMILY CIRCUS COMEDY · PAPA YEH × FEIFEI</span>
+            <h1 class="banner-title">葉爸爸與葉霏霏</h1>
+            <p class="banner-subtitle">一齣關於親情、陪伴與成長的馬戲喜劇——笑聲之中，溫情無聲蔓延。</p>
+            <div class="banner-actions">
+                <a href="#trailer" class="btn btn-cyan">▶ 觀看演出精華</a>
+                <a href="index.html#contact" class="btn btn-outline-light">邀請演出</a>
             </div>
         </div>
     </section>
 
-    <!-- 節目資訊 -->
-    <section class="section-padding" style="background: var(--darker);">
+    <!-- Specs Bar -->
+    <section class="content-band content-band--compact">
         <div class="container">
-            <h2 class="section-title text-center reveal">節目 <span>資訊</span></h2>
-            <div class="info-cards reveal">
-                <div class="info-card">
-                    <div class="ic-icon">👨‍👧</div>
-                    <div class="ic-label">適合族群</div>
-                    <div class="ic-value">3歲以上 全家同樂</div>
+            <div class="spec-grid reveal">
+                <div class="spec-cell">
+                    <div class="spec-label">AUDIENCE · 適合族群</div>
+                    <div class="spec-value">3 歲以上 全家同樂</div>
                 </div>
-                <div class="info-card">
-                    <div class="ic-icon">⏱️</div>
-                    <div class="ic-label">演出時長</div>
-                    <div class="ic-value">約 50–60 分鐘</div>
+                <div class="spec-cell">
+                    <div class="spec-label">DURATION · 演出時長</div>
+                    <div class="spec-value">約 50–60 分鐘</div>
                 </div>
-                <div class="info-card">
-                    <div class="ic-icon">🎪</div>
-                    <div class="ic-label">演出形式</div>
-                    <div class="ic-value">劇場 / 廣場 / 戶外</div>
+                <div class="spec-cell">
+                    <div class="spec-label">VENUE · 演出形式</div>
+                    <div class="spec-value">劇場 / 廣場 / 戶外</div>
                 </div>
-                <div class="info-card">
-                    <div class="ic-icon">🌍</div>
-                    <div class="ic-label">語言</div>
-                    <div class="ic-value">肢體語言為主 無語言隔閡</div>
+                <div class="spec-cell">
+                    <div class="spec-label">LANGUAGE · 語言</div>
+                    <div class="spec-value">肢體默劇 無語言隔閡</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 演出故事 -->
-    <section class="section-padding">
+    <!-- Story & Artwork -->
+    <section class="content-band content-band--subtle">
         <div class="container">
-            <div class="story-section reveal">
-                <h2>📖 演出故事</h2>
-                <p>
-                    《葉爸爸與葉霏霏》是 Mr.YES 小丑劇團最具代表性的家庭馬戲作品。故事從一個普通的週末早晨開始——葉爸爸想要哄睡剛學會走路的霏霏，卻在一連串手忙腳亂的意外中，讓雜耍道具變成了最神奇的哄睡法寶。
-                </p>
-                <p>
-                    這齣戲以「育兒」為核心主題，將現代父母的真實處境轉化為精彩的肢體喜劇。葉爸爸誇張卻真實的慌亂模樣，讓台下的爸爸媽媽們頻頻會心一笑，而孩子們則被那些飛來飛去的色彩球迷得目瞪口呆。
-                </p>
-                <p>
-                    整場演出融合了傳統雜耍、現代默劇、觀眾互動等元素，不需要對白，卻能讓每位觀眾都聽見最柔軟的親子對話。
-                </p>
+            <div class="band-header reveal">
+                <span class="band-kicker">THE STORY</span>
+                <h2 class="band-title">演出故事</h2>
             </div>
 
-            <!-- 演出特色 -->
-            <h2 class="section-title reveal">演出 <span>亮點</span></h2>
-            <div class="features-grid">
-                <div class="feature-item reveal">
-                    <div class="fi-icon">🤹</div>
+            <div class="show-row reveal">
+                <div class="show-media">
+                    <div class="show-media-frame show-media-frame--illustration" data-lightbox="圖片/葉爸/001.png" data-caption="《葉爸爸與葉霏霏》馬戲帳篷插畫">
+                        <img src="圖片/葉爸/001.png" alt="葉爸爸與葉霏霏插畫">
+                    </div>
+                </div>
+                <div class="show-copy">
+                    <p>《葉爸爸與葉霏霏》是 Mr.YES 小丑劇團最具代表性的家庭馬戲作品。故事從一個普通的週末早晨開始——葉爸爸想要哄睡剛學會走路的霏霏，卻在一連串手忙腳亂的意外中，讓雜耍道具變成了最神奇的哄睡法寶。</p>
+                    <p>這齣戲以「育兒」為核心主題，將現代父母的真實處境轉化為精彩的肢體喜劇。葉爸爸誇張卻真實的慌亂模樣，讓台下的爸爸媽媽們頻頻會心一笑，而孩子們則被那些飛來飛去的色彩球迷得目瞪口呆。</p>
+                    <p>整場演出融合了傳統雜耍、現代默劇、觀眾互動等元素，不需要對白，卻能讓每位觀眾都聽見最柔軟的親子對話。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlights -->
+    <section class="content-band">
+        <div class="container">
+            <div class="band-header reveal">
+                <span class="band-kicker">HIGHLIGHTS</span>
+                <h2 class="band-title">演出亮點</h2>
+            </div>
+
+            <div class="highlights-grid">
+                <div class="highlight-item reveal">
                     <h3>高超特技雜耍</h3>
                     <p>融合球技、頂技、平衡等多種馬戲元素，技術難度與視覺震撼兼具。</p>
                 </div>
-                <div class="feature-item reveal" style="transition-delay:0.1s;">
-                    <div class="fi-icon">🎭</div>
+                <div class="highlight-item reveal">
                     <h3>生動默劇表演</h3>
                     <p>不依賴對白，以豐富的肢體語言傳遞情感，跨越語言與年齡的藩籬。</p>
                 </div>
-                <div class="feature-item reveal" style="transition-delay:0.2s;">
-                    <div class="fi-icon">🙋</div>
+                <div class="highlight-item reveal">
                     <h3>精彩觀眾互動</h3>
                     <p>邀請小朋友上台參與，讓每場演出都是獨一無二的共同創作。</p>
                 </div>
-                <div class="feature-item reveal" style="transition-delay:0.3s;">
-                    <div class="fi-icon">💛</div>
+                <div class="highlight-item reveal">
                     <h3>溫暖親子情懷</h3>
                     <p>從育兒真實場景出發，引發父母共鳴，同時帶給孩子純粹的歡笑。</p>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <!-- 演出影片 -->
-            <h2 class="section-title reveal">演出 <span>精華</span></h2>
-            <div class="video-wrapper reveal">
-                <iframe src="https://drive.google.com/file/d/1Xi02nwdvjc3M_PAHa6FeoaSPrBz-IOeD/preview" title="葉爸爸與葉霏霏 演出精華" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    <!-- Trailer Video -->
+    <section id="trailer" class="content-band content-band--subtle">
+        <div class="container">
+            <div class="band-header reveal">
+                <span class="band-kicker">WATCH TRAILER</span>
+                <h2 class="band-title">演出精華影片</h2>
             </div>
+            <div class="video-embed-frame reveal">
+                <iframe src="https://drive.google.com/file/d/1Xi02nwdvjc3M_PAHa6FeoaSPrBz-IOeD/preview" title="葉爸爸與葉霏霏 演出精華" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="text-center" style="margin-top: 24px;">
+                <a href="https://youtu.be/DWxjYzUXxSg?si=eGP-qQNQg9RpMxKn" target="_blank" rel="noopener" class="btn btn-outline btn-sm">前往 YouTube 觀看預告 ↗</a>
+            </div>
+        </div>
+    </section>
 
-            <!-- 劇照集錦 -->
-            <h2 class="section-title reveal">劇照 <span>集錦</span></h2>
+    <!-- Photo Gallery -->
+    <section class="content-band">
+        <div class="container">
+            <div class="band-header reveal">
+                <span class="band-kicker">PHOTO GALLERY</span>
+                <h2 class="band-title">劇照集錦</h2>
+                <p class="band-lead">點擊任一張照片可放大瀏覽演出瞬間。</p>
+            </div>
             <div class="gallery-grid">
-                <div class="gallery-item reveal">
-                    <img src="https://lh3.googleusercontent.com/u/0/d/1Bk7Vr_wqfJ5aPGnsdicR4VTwsmdU36DD" alt="葉爸爸與葉霏霏 演出劇照 1" loading="lazy">
+                <div class="gallery-card reveal" data-lightbox="圖片/葉爸/演出精選照片/01.jpg" data-caption="《葉爸爸與葉霏霏》演出劇照 1">
+                    <img src="圖片/葉爸/演出精選照片/01.jpg" alt="葉爸爸與葉霏霏 演出劇照 1" loading="lazy">
                 </div>
-                <div class="gallery-item reveal" style="transition-delay:0.1s;">
-                    <img src="https://lh3.googleusercontent.com/u/0/d/1G_NzLt2s_HWUbqAxKLG1b5cdXhRqCmBE" alt="葉爸爸與葉霏霏 演出劇照 2" loading="lazy">
+                <div class="gallery-card reveal" data-lightbox="圖片/葉爸/演出精選照片/02.jpg" data-caption="《葉爸爸與葉霏霏》演出劇照 2">
+                    <img src="圖片/葉爸/演出精選照片/02.jpg" alt="葉爸爸與葉霏霏 演出劇照 2" loading="lazy">
                 </div>
-                <div class="gallery-item reveal" style="transition-delay:0.2s;">
-                    <img src="https://lh3.googleusercontent.com/u/0/d/11dTEYMUHLymFFAYiCKXYQNxKkHrCS2jH" alt="葉爸爸與葉霏霏 演出劇照 3" loading="lazy">
+                <div class="gallery-card reveal" data-lightbox="圖片/葉爸/演出精選照片/03.jpg" data-caption="《葉爸爸與葉霏霏》演出劇照 3">
+                    <img src="圖片/葉爸/演出精選照片/03.jpg" alt="葉爸爸與葉霏霏 演出劇照 3" loading="lazy">
                 </div>
-                <div class="gallery-item reveal" style="transition-delay:0.3s;">
-                    <img src="https://lh3.googleusercontent.com/u/0/d/1bSdyGgpkwp863XmmapfmDPmJ6Sr-OxqP" alt="葉爸爸與葉霏霏 演出劇照 4" loading="lazy">
+                <div class="gallery-card reveal" data-lightbox="圖片/葉爸/演出精選照片/04.JPG" data-caption="《葉爸爸與葉霏霏》演出劇照 4">
+                    <img src="圖片/葉爸/演出精選照片/04.JPG" alt="葉爸爸與葉霏霏 演出劇照 4" loading="lazy">
                 </div>
-                <div class="gallery-item reveal" style="transition-delay:0.4s;">
-                    <img src="https://lh3.googleusercontent.com/u/0/d/1CmrOBB9ZSGeWs0buvRNWPj5ZGidGasgS" alt="葉爸爸與葉霏霏 演出劇照 5" loading="lazy">
+                <div class="gallery-card reveal" data-lightbox="圖片/葉爸/演出精選照片/06.JPG" data-caption="《葉爸爸與葉霏霏》演出劇照 5">
+                    <img src="圖片/葉爸/演出精選照片/06.JPG" alt="葉爸爸與葉霏霏 演出劇照 5" loading="lazy">
                 </div>
-                <div class="gallery-item reveal" style="transition-delay:0.5s;">
-                    <img src="https://lh3.googleusercontent.com/u/0/d/1ZN3UxExP38zH9Uq3aYvBoDCJgafZMY7p" alt="葉爸爸與葉霏霏 演出劇照 6" loading="lazy">
+                <div class="gallery-card reveal" data-lightbox="圖片/葉爸/演出精選照片/07.JPG" data-caption="《葉爸爸與葉霏霏》演出劇照 6">
+                    <img src="圖片/葉爸/演出精選照片/07.JPG" alt="葉爸爸與葉霏霏 演出劇照 6" loading="lazy">
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 返回 / 聯繫 -->
-    <div class="back-bar">
+    <!-- Bottom CTA Strip -->
+    <div class="cta-strip">
         <div class="container">
-            <p style="font-size:1.1rem; color:rgba(74,63,53,0.7); margin-bottom:25px;">想邀請《葉爸爸與葉霏霏》到您的場地演出？</p>
-            <div class="cta-wrapper" style="justify-content:center;">
-                <a href="index.html#contact" class="btn btn-primary">立即邀約</a>
-                <a href="index.html" class="btn btn-outline">← 返回首頁</a>
+            <p>想邀請《葉爸爸與葉霏霏》到您的場地或藝術節演出？</p>
+            <div class="btn-group" style="justify-content: center;">
+                <a href="index.html#contact" class="btn btn-blue">立即邀約演出</a>
+                <a href="index.html#tvshows" class="btn btn-outline-dark">← 返回劇團好戲</a>
             </div>
         </div>
     </div>
 
     <!-- Footer -->
-    <footer>
-        <div class="container footer-content" style="border-bottom: none; padding-bottom: 20px;">
-            <div class="social-links" style="margin-bottom: 0;">
-                <a href="https://www.facebook.com/Mryes2014/" target="_blank" aria-label="Facebook">FB</a>
-                <a href="https://www.instagram.com/mr.yes2019/" target="_blank" aria-label="Instagram">IG</a>
-                <a href="https://youtube.com/playlist?list=PLaAywsOGwXCqd4hu7_4pKjKCJ964OownR" target="_blank" aria-label="YouTube">YT</a>
+    <footer id="footer">
+        <div class="container">
+            <a href="#" class="footer-top-link" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ BACK TO TOP</a>
+            <nav class="footer-nav">
+                <a href="index.html">首頁</a>
+                <a href="yepapa-details.html">葉爸爸與葉霏霏</a>
+                <a href="threefrogs-details.html">三隻青蛙</a>
+                <a href="yugong-details.html">愚公移山</a>
+                <a href="performance-details.html">專案演出</a>
+                <a href="course-details.html">教學課程</a>
+            </nav>
+            <div class="footer-social">
+                <a href="https://www.facebook.com/Mryes2014/" target="_blank" rel="noopener" class="social-icon-btn" aria-label="Facebook">
+                    <svg viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+                </a>
+                <a href="https://www.instagram.com/mr.yes2019?igsh=MWN4YXFvejFsMzZpeQ%3D%3D&utm_source=qr" target="_blank" rel="noopener" class="social-icon-btn" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+                <a href="https://youtube.com/playlist?list=PLaAywsOGwXCqd4hu7_4pKjKCJ964OownR&si=lUXX95863bLIIGlu" target="_blank" rel="noopener" class="social-icon-btn" aria-label="YouTube">
+                    <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </a>
             </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Mr.YES 小丑劇團 版權所有.</p>
+            <p class="footer-copy">&copy; 2026 Mr.YES 小丑劇團 · ALL RIGHTS RESERVED.</p>
         </div>
     </footer>
 
-    <script src="js/main.js?v=2"></script>
-    <script>
-        // Ken Burns on hero bg
-        document.addEventListener('DOMContentLoaded', () => {
-            const bg = document.getElementById('heroBg');
-            setTimeout(() => bg.classList.add('loaded'), 100);
-        });
-    </script>
+    <script src="js/main.js?v=4"></script>
 </body>
+
 </html>
